@@ -18,7 +18,65 @@
 
 ## 开发环境
 
-使用 Windows 10
+### 当前 Conda 环境 `yolov5`
+
+Windows 下使用 Python 3.8.20 和 Tkinter 8.6。下表列出主要依赖，完整版本清单见下方折叠栏。
+
+| 组件 | 当前版本 |
+| --- | --- |
+| PyTorch / torchvision | 1.8.1+cu111 / 0.9.1+cu111 |
+| PyTorch 对应的 CUDA 版本 | 11.1 |
+| opencv-python | 4.5.5.64 |
+| NumPy / Pillow | 1.23.5 / 9.5.0 |
+| Matplotlib / pandas / seaborn | 3.7.5 / 2.0.3 / 0.13.2 |
+| PyYAML / requests / tqdm | 6.0.3 / 2.32.4 / 4.70.1 |
+
+<details>
+<summary>查看全部 34 个包及版本（python -m pip list --format=freeze）</summary>
+
+```text
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+contourpy==1.1.1
+cycler==0.12.1
+fonttools==4.57.0
+idna==3.15
+importlib_resources==6.4.5
+kiwisolver==1.4.7
+matplotlib==3.7.5
+numpy==1.23.5
+opencv-python==4.5.5.64
+packaging==26.2
+pandas==2.0.3
+Pillow==9.5.0
+pip==24.2
+protobuf==3.20.3
+pyparsing==3.1.4
+python-dateutil==3.0.0
+pytz==2026.6
+PyYAML==6.0.3
+requests==2.32.4
+seaborn==0.13.2
+setuptools==75.1.0
+six==1.17.0
+torch==1.8.1+cu111
+torchaudio==0.8.1
+torchvision==0.9.1+cu111
+tqdm==4.70.1
+typing_extensions==4.13.2
+tzdata==2026.6
+urllib3==2.2.3
+wheel==0.44.0
+zipp==3.20.2
+```
+
+</details>
+
+本机检查通过了 `python -m pip check`，可以导入 `main`，且 `torch.cuda.is_available()` 返回 `True`。这些检查未覆盖完整的模型推理。
+
+<details>
+<summary>2024 年原版环境（Windows 10）</summary>
 
 | 组件 | 当时的版本 |
 | --- | --- |
@@ -31,15 +89,18 @@
 | Matplotlib / pandas | 3.2.2 / 1.1.4 |
 | SciPy / requests | 1.4.1 / 2.23.0 |
 
+</details>
+
 ## 运行
 
+已有上述环境时，在仓库根目录执行以下命令。
 
 ```bash
-python -m pip install -r requirements.txt
+conda activate yolov5
 python main.py
 ```
 
-
+> **依赖版本提醒**　[requirements.txt](requirements.txt) 要求 `torch>=1.13` 和 `torchvision>=0.14`，还列出了当前环境未安装的 `scipy` 和 `imutils`。要保留上述版本，请勿在该环境中直接执行 `pip install -r requirements.txt`。精准识别会通过 [YOLOv5 的依赖检查](hubconf.py) 尝试自动安装或升级不匹配的包，建议先克隆环境再测试。运行 LPRNet 训练或测试脚本还需安装 `imutils`。
 
 ## 数据集与训练
 
