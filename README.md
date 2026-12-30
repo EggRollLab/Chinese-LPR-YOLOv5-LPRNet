@@ -67,3 +67,7 @@ python test_LPRNet.py --pretrained_model ../weights/LPRNet__iteration_24500_2.pt
 - [LPRNet_Pytorch](https://github.com/sirius-ai/LPRNet_Pytorch) 提供字符识别实现，本项目调整了数据读取和推理流程，保留 [Apache-2.0 许可](third_party/LPRNet-Apache-2.0.txt)。
 
 这是 2024 年弄的源码存档，如果有问题可以联系QQ482822012。
+
+## 开源协议
+
+本项目源码采用 [GNU 通用公共许可证第 3 版（GPL-3.0-only）](LICENSE)。第三方组件保留各自的版权声明和许可条款。数据集、示例图片和模型权重不在本项目的源码授权范围内。
