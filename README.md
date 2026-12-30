@@ -21,7 +21,7 @@
 | 组件 | 当时的版本 |
 | --- | --- |
 | Python | 3.8.19 |
-| OpenCV | 4.1.2（依赖清单写的是 `opencv-python==4.1.2.30`） |
+| OpenCV | 4.1.2 |
 | PyTorch | 1.8.1+cu111 |
 | torchvision | 0.9.1+cu111 |
 | PyTorch 对应的 CUDA 版本 | 11.1 |
